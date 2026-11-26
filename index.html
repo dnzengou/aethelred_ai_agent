@@ -1,245 +1,422 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aethelred’s Compass: Ancient Strategy Meets Modern Geopolitics</title>
-  <meta name="description" content="Interactive flashcard game blending Sun Tzu, Machiavelli, and modern geopolitics. Learn proactive strategy and ethical decision-making in an engaging way.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aethelred's Compass — Ancient Strategy for Modern Geopolitics & AI</title>
+  <meta name="description" content="A lightweight, agent-ready interactive flashcard tool blending Sun Tzu, Machiavelli, Hobbes and modern geopolitics. Learn proactive strategy and ethical AI decision-making with an AI steward that guides you." />
+  <meta name="author" content="Aethelred / Désiré Yavro" />
+  <meta name="theme-color" content="#8B4513" />
+  <link rel="canonical" href="https://dnzengou.github.io/aethelred_ai_agent/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aethelred's Compass — Ancient Strategy for Modern Geopolitics & AI" />
+  <meta property="og:description" content="Interactive strategy flashcards + an AI steward. Sun Tzu, Machiavelli, Hobbes, and modern geopolitics, in your pocket." />
+  <meta property="og:url" content="https://dnzengou.github.io/aethelred_ai_agent/" />
+  <meta property="og:image" content="https://miro.medium.com/v2/da:true/resize:fit:1200/0*ZuBkOqzpLXhbhDvg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aethelred's Compass" />
+  <meta name="twitter:description" content="Ancient strategy meets modern geopolitics + an AI steward." />
+
+  <!-- Agent-ready metadata (Generative Engine Optimization) -->
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <meta name="ai-content" content="educational, strategy, geopolitics, ai-ethics, flashcards" />
+  <meta name="ai-agent-access" content="allow" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+  <link rel="alternate" type="application/json" href="/agents.json" title="Agent manifest" />
+
+  <!-- Schema.org: LearningResource + SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        "name": "Aethelred's Compass",
+        "description": "Interactive flashcard tool blending Sun Tzu, Machiavelli, Hobbes and modern geopolitics, with an AI onboarding steward.",
+        "educationalLevel": "Professional",
+        "learningResourceType": "Flashcards",
+        "about": ["Strategy", "Geopolitics", "AI Ethics", "Systems Thinking", "Leadership"],
+        "inLanguage": "en",
+        "author": { "@type": "Person", "name": "Désiré Yavro" },
+        "license": "https://opensource.org/licenses/MIT"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Aethelred AI Agent",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Aethelred's Compass?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A free, open-source flashcard tool that teaches proactive strategy and ethical AI decision-making through Sun Tzu, Machiavelli, Hobbes and current geopolitical cases." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work offline?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is a single static page with no backend, no cookies, and no dependencies. Your progress is saved locally in your browser." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
-      --primary: #8B4513;     /* Noble brown */
-      --accent: #DAA520;      /* Golden amber */
-      --bg: #FAF9F6;          /* Parchment */
+      --primary: #8B4513;
+      --primary-strong: #6D3510;
+      --accent: #DAA520;
+      --accent-strong: #C6951A;
+      --bg: #FAF9F6;
       --card-bg: #FFFFFF;
+      --card-alt: #FFF8E7;
       --text: #2C1810;
+      --muted: #6B4423;
+      --soft: #8B6F47;
       --shadow: rgba(139, 69, 19, 0.15);
+      --border: #E8E0D5;
+      --ok: #2e7d32;
+    }
+    :root[data-theme="dark"] {
+      --primary: #E6B877;
+      --primary-strong: #F4CC8E;
+      --accent: #DAA520;
+      --accent-strong: #F2C155;
+      --bg: #141110;
+      --card-bg: #1E1A17;
+      --card-alt: #26201B;
+      --text: #F3EADB;
+      --muted: #C9B89A;
+      --soft: #A08B6B;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --border: #3A3129;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --primary: #E6B877;
+        --primary-strong: #F4CC8E;
+        --bg: #141110;
+        --card-bg: #1E1A17;
+        --card-alt: #26201B;
+        --text: #F3EADB;
+        --muted: #C9B89A;
+        --soft: #A08B6B;
+        --shadow: rgba(0, 0, 0, 0.5);
+        --border: #3A3129;
+      }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Georgia', serif;
+      font-family: 'Georgia', 'Times New Roman', serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      padding: 20px;
+      padding: 16px;
+      min-height: 100vh;
     }
+
+    .top-bar {
+      max-width: 860px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand { font-weight: 700; color: var(--primary); letter-spacing: 0.02em; }
+    .icon-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 40px; height: 40px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .icon-btn:hover { background: var(--card-alt); transform: translateY(-1px); }
 
     header {
       text-align: center;
-      margin-bottom: 2rem;
-      position: relative;
+      margin-bottom: 1.5rem;
     }
-
-    .book-cover {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto 1rem;
-      border-radius: 12px;
-      box-shadow: 0 12px 30px var(--shadow);
-      transition: transform 0.3s ease;
-    }
-
-    .book-cover:hover { transform: scale(1.02); }
-
     h1 {
-      font-size: 2.2rem;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
       color: var(--primary);
-      margin: 0.5rem 0;
+      margin: 0.3rem 0;
       font-weight: 600;
     }
+    .subtitle { color: var(--muted); font-style: italic; margin-bottom: 0.6rem; }
+    .tagline { color: var(--soft); max-width: 680px; margin: 0 auto 0.6rem; font-size: 0.98rem; }
+    .article-link a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .article-link a:hover { text-decoration: underline; }
 
-    .subtitle {
-      font-size: 1.1rem;
-      color: #6B4423;
-      font-style: italic;
-      margin-bottom: 1rem;
-    }
+    main { max-width: 860px; margin: 0 auto; }
 
-    .tagline {
-      font-size: 1rem;
-      color: #8B5A2B;
-      max-width: 700px;
-      margin: 0 auto 2rem;
+    /* Onboarding / Steward */
+    #steward {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 6px 20px var(--shadow);
     }
+    #steward h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    #steward .avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: inline-flex; align-items: center; justify-content: center;
+      color: white; font-size: 0.9rem;
+    }
+    #steward p { color: var(--muted); margin-bottom: 0.7rem; font-size: 0.97rem; }
+    #steward .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--card-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .chip:hover { background: var(--accent); color: #3E2723; transform: translateY(-1px); }
+    .chip[aria-pressed="true"] { background: var(--primary); color: white; border-color: var(--primary); }
 
-    #game-container {
-      max-width: 800px;
-      margin: 0 auto;
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
     }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
 
     #flashcard {
       background: var(--card-bg);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      box-shadow: 0 12px 35px var(--shadow);
-      padding: 2.5rem;
-      min-height: 280px;
+      box-shadow: 0 10px 28px var(--shadow);
+      padding: clamp(1.2rem, 3vw, 2.2rem);
+      min-height: 260px;
       position: relative;
       overflow: hidden;
-      transition: all 0.4s ease;
     }
-
-    #flashcard::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(135deg, rgba(218,165,32,0.03) 0%, transparent 50%);
-      pointer-events: none;
-      border-radius: 16px;
-    }
-
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.5rem;
-      font-size: 0.9rem;
-      color: #8B5A2B;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
-
-    .card-number { font-weight: bold; }
+    .card-number { font-weight: 700; }
+    .category-tag {
+      background: var(--card-alt);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
 
     #question {
-      font-size: 1.35rem;
-      margin-bottom: 1.8rem;
+      font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+      margin-bottom: 1.2rem;
       color: var(--primary);
       font-weight: 500;
-      line-height: 1.5;
     }
-
     #answer {
       display: none;
-      font-size: 1.15rem;
-      color: #3E2723;
-      background: #FFF8E7;
-      padding: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--text);
+      background: var(--card-alt);
+      padding: 1rem 1.2rem;
       border-left: 4px solid var(--accent);
       border-radius: 8px;
-      margin: 1.2rem 0;
-      line-height: 1.6;
+      margin: 1rem 0;
+    }
+    #answer.show { display: block; animation: slideIn 0.25s ease; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .action-buttons {
       display: flex;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       justify-content: center;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
     }
-
-    button {
-      padding: 0.75rem 1.8rem;
+    button.primary, button.accent {
+      padding: 0.7rem 1.4rem;
       font-size: 1rem;
       font-weight: 600;
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: transform 0.15s, background 0.2s;
       min-width: 120px;
+      font-family: inherit;
     }
-
-    #showBtn {
-      background: var(--primary);
-      color: white;
-    }
-
-    #showBtn:hover { background: #6D3510; transform: translateY(-2px); }
-
-    #nextBtn {
-      background: var(--accent);
-      color: #3E2723;
-      display: none;
-    }
-
-    #nextBtn:hover { background: #C6951A; transform: translateY(-2px); }
+    button.primary { background: var(--primary); color: #fff; }
+    button.primary:hover { background: var(--primary-strong); transform: translateY(-2px); }
+    button.accent { background: var(--accent); color: #3E2723; }
+    button.accent:hover { background: var(--accent-strong); transform: translateY(-2px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     #progress {
-      margin: 1.5rem 0;
+      margin: 1.2rem 0 0.6rem;
       height: 8px;
-      background: #E8E0D5;
+      background: var(--border);
       border-radius: 4px;
       overflow: hidden;
     }
-
     #progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
       width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
       transition: width 0.5s ease;
       border-radius: 4px;
     }
 
     #stats {
-      display: flex;
-      justify-content: space-around;
-      margin: 1.5rem 0;
-      font-size: 0.95rem;
-      color: #6B4423;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 0.8rem 0 1.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
-
     .stat-item { text-align: center; }
+    .stat-value { font-weight: 700; font-size: 1.25rem; color: var(--primary); }
 
-    .stat-value { font-weight: bold; font-size: 1.3rem; color: var(--primary); }
+    .cta {
+      background: var(--card-alt);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 1.1rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .cta h3 { color: var(--primary); margin-bottom: 0.3rem; font-size: 1.05rem; }
+    .cta a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .cta a:hover { text-decoration: underline; }
+
+    .trust {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin: 0.8rem 0;
+      font-size: 0.82rem; color: var(--soft);
+    }
+    .trust span {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+    }
 
     footer {
       text-align: center;
-      margin-top: 3rem;
-      color: #8B6F47;
-      font-size: 0.9rem;
+      margin: 2rem auto 1rem;
+      color: var(--soft);
+      font-size: 0.85rem;
+      max-width: 700px;
+    }
+    footer p + p { margin-top: 0.3rem; }
+    .kbd {
+      font-family: ui-monospace, Menlo, monospace;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.78rem;
     }
 
-    .cta {
-      text-align: center;
-      margin: 2rem 0;
-      padding: 1.5rem;
-      background: #FFF8E7;
-      border-radius: 12px;
-      border: 2px dashed var(--accent);
-    }
-
-    .cta h3 { color: var(--primary); margin-bottom: 0.5rem; }
-
-    @media (max-width: 600px) {
-      #flashcard { padding: 1.5rem; }
-      h1 { font-size: 1.8rem; }
-      #question { font-size: 1.2rem; }
-      .action-buttons { flex-direction: column; }
-      button { width: 100%; }
+    @media (max-width: 520px) {
+      #stats { grid-template-columns: repeat(3, 1fr); font-size: 0.8rem; }
+      .action-buttons button { flex: 1 1 100%; }
     }
   </style>
 </head>
 <body>
 
+  <div class="top-bar">
+    <span class="brand">⚔ Aethelred</span>
+    <div style="display:flex;gap:8px;">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle light/dark">🌙</button>
+      <button class="icon-btn" id="shuffleBtn" aria-label="Shuffle deck" title="Shuffle deck">🔀</button>
+      <button class="icon-btn" id="resetBtn" aria-label="Reset progress" title="Reset progress">♻</button>
+    </div>
+  </div>
+
   <header>
-    <img src="https://miro.medium.com/v2/da:true/resize:fit:1200/0*ZuBkOqzpLXhbhDvg" alt="Sun Tzu The Art of War & Niccolò Machiavelli The Prince - Classic Collection" class="book-cover" style="width: 80%;">
-    <h1>Aethelred’s Compass</h1>
-    <p class="subtitle">Ancient Strategy Meets Modern Geopolitics</p>
-    <p class="tagline">An interactive flashcard journey through Sun Tzu, Machiavelli, and today’s global challenges — designed for curious minds, leaders, and innovators.</p>
-      <p><a href="https://open.substack.com/pub/yavro/p/aethelreds-chronicle-from-prompt" target="_blank" style="color: var(--primary); font-weight: bold;">Read the article →</a></p>
+    <h1>Aethelred's Compass</h1>
+    <p class="subtitle">Ancient strategy meets modern geopolitics & AI</p>
+    <p class="tagline">A lightweight flashcard journey through Sun Tzu, Machiavelli, Hobbes and today's global challenges — with an AI steward to guide your path.</p>
+    <p class="article-link"><a href="https://open.substack.com/pub/yavro/p/aethelreds-chronicle-from-prompt" target="_blank" rel="noopener">Read the article →</a></p>
   </header>
 
-  <div id="game-container">
-    <div id="flashcard">
+  <main>
+    <!-- AI Steward / Onboarding -->
+    <section id="steward" aria-live="polite">
+      <h2><span class="avatar" aria-hidden="true">A</span> <span id="steward-greet">Aethelred, your strategy steward</span></h2>
+      <p id="steward-msg">New here? I'll shape your deck around what matters to you. What brings you today?</p>
+      <div class="choices" id="steward-choices">
+        <button class="chip" data-intent="leader">I lead a team</button>
+        <button class="chip" data-intent="founder">I'm a founder</button>
+        <button class="chip" data-intent="analyst">I study geopolitics</button>
+        <button class="chip" data-intent="ai">I work on AI ethics</button>
+        <button class="chip" data-intent="curious">Just curious</button>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="filter-group" id="category-filters" aria-label="Filter by theme"></div>
+    </div>
+
+    <div id="flashcard" role="region" aria-label="Flashcard">
       <div class="card-header">
         <span class="card-number">Card <span id="card-num">1</span> / <span id="total-cards">0</span></span>
-        <span id="category">Loading...</span>
+        <span class="category-tag" id="category">Loading…</span>
       </div>
-      <div id="question">Loading card...</div>
-      <div id="answer"></div>
+      <div id="question">Loading card…</div>
+      <div id="answer" aria-live="polite"></div>
       <div class="action-buttons">
-        <button id="showBtn">Reveal Insight</button>
-        <button id="nextBtn">Next Card →</button>
+        <button class="primary" id="showBtn">Reveal Insight</button>
+        <button class="accent" id="nextBtn" disabled>Next Card →</button>
       </div>
     </div>
 
-    <div id="progress"><div id="progress-bar"></div></div>
+    <div id="progress" aria-hidden="true"><div id="progress-bar"></div></div>
 
     <div id="stats">
       <div class="stat-item">
         <div class="stat-value" id="current-streak">0</div>
-        <div>Current Streak</div>
+        <div>Streak</div>
       </div>
       <div class="stat-item">
         <div class="stat-value" id="total-seen">0</div>
-        <div>Cards Explored</div>
+        <div>Explored</div>
       </div>
       <div class="stat-item">
         <div class="stat-value" id="mastery">0%</div>
@@ -248,176 +425,246 @@
     </div>
 
     <div class="cta">
-      <h3>Ready to Apply This in Real Life?</h3>
-      <p>Run your own scenario with the <strong>Aethelred AI Agent</strong> — free, open-source, and one click away.</p>
-      <p><a href="https://github.com/DesireYavro/aethelred_ai_agent/aethelred_agent.ipynb" target="_blank" style="color: var(--primary); font-weight: bold;">Download the Chatbot →</a></p>
+      <h3>Ready to apply this?</h3>
+      <p>Run your own scenario with the <strong>Aethelred AI Agent</strong> — free, open, one click away.</p>
+      <p><a href="https://colab.research.google.com/github/dnzengou/aethelred_ai_agent/blob/main/GPT_streamlit_aethelred_v2026.ipynb" target="_blank" rel="noopener">Open the companion notebook in Colab →</a></p>
     </div>
-  </div>
+
+    <div class="trust" aria-label="Trust signals">
+      <span>✓ Open source (MIT)</span>
+      <span>✓ No tracking, no cookies</span>
+      <span>✓ Works offline</span>
+      <span>✓ AI-agent accessible</span>
+    </div>
+
+    <p style="text-align:center;color:var(--soft);font-size:0.82rem;margin-top:0.5rem;">
+      Shortcuts: <span class="kbd">Space</span> reveal · <span class="kbd">→</span> next · <span class="kbd">S</span> shuffle
+    </p>
+  </main>
 
   <footer>
-    <p>© 2025 Aethelred’s Compass | Inspired by Sun Tzu, Machiavelli, and the art of wise counsel.</p>
-    <p><em>“The supreme art of war is to subdue the enemy without fighting.”</em> — Sun Tzu</p>
+    <p>© 2026 Aethelred's Compass · Inspired by Sun Tzu, Machiavelli, and the art of wise counsel.</p>
+    <p><em>"The supreme art of war is to subdue the enemy without fighting."</em> — Sun Tzu</p>
   </footer>
 
   <script>
+    // ------- Data -------
     const flashcards = [
-      // === SUN TZU CORE PRINCIPLES ===
-      {
-        question: "What does Sun Tzu mean by 'All warfare is based on deception'?",
-        answer: "Success comes not from brute force, but from misleading the opponent about your strength, timing, and intentions. In business or diplomacy, this means shaping perceptions before acting.",
-        category: "Sun Tzu – Deception"
-      },
-      {
-        question: "Why does Sun Tzu say 'Know the enemy and know yourself'?",
-        answer: "Self-awareness of your capabilities + accurate intelligence about your opponent = victory in 100 battles. Skip either, and even one win may cost you dearly.",
-        category: "Sun Tzu – Intelligence"
-      },
-      {
-        question: "What is the highest form of generalship according to Sun Tzu?",
-        answer: "To win without fighting — by diplomacy, deterrence, or breaking the enemy’s will through superior positioning and preparation.",
-        category: "Sun Tzu – Victory"
-      },
-
-      // === MACHIAVELLI & POWER ===
-      {
-        question: "What is the difference between 'virtù' and 'fortuna' in Machiavelli’s view?",
-        answer: "<strong>Virtù</strong> = skill, decisiveness, adaptability.<br><strong>Fortuna</strong> = luck, timing, external events.<br>A great leader masters both — but never relies solely on luck.",
-        category: "Machiavelli – Leadership"
-      },
-      {
-        question: "Is it better to be loved or feared, according to Machiavelli?",
-        answer: "Feared — but not hated. Love is fickle and can be withdrawn. Fear, if based on respect and consistency, ensures obedience. The key: avoid cruelty for its own sake.",
-        category: "Machiavelli – Influence"
-      },
-      {
-        question: "Why does Machiavelli advise princes to avoid being 'neutral' in conflicts?",
-        answer: "Neutrality signals weakness and invites attack from both sides. Commit decisively to one ally — it builds trust and deters aggression.",
-        category: "Machiavelli – Alliances"
-      },
-
-      // === MODERN GEOPOLITICAL APPLICATIONS ===
-      {
-        question: "How is China applying Sun Tzu’s principles in the South China Sea?",
-        answer: "By building islands (changing the 'terrain'), using civilian fishing fleets as proxies (deception), and avoiding direct military confrontation — shaping the environment before any battle.",
-        category: "Geopolitics – China"
-      },
-      {
-        question: "What is 'supply chain weaponization' and how can you protect against it?",
-        answer: "When a country uses control over critical goods (chips, rare earths) as leverage.<br><strong>Your move:</strong> Map dependencies → build 2+ backup suppliers → invest in local alternatives.",
-        category: "Geopolitics – Trade"
-      },
-      {
-        question: "How can social media be used as a strategic tool — ethically?",
-        answer: "Build trust through consistent, transparent messaging (Sun Tzu: win hearts). Use data to understand audience needs (know yourself). Avoid manipulation — it erodes long-term influence.",
-        category: "Geopolitics – Influence"
-      },
-      {
-        question: "What is 'friend-shoring' and why is it rising in 2025?",
-        answer: "Moving production to politically aligned, trusted countries (e.g., Vietnam, Mexico). It reduces risk from trade wars and supply disruptions while preserving efficiency.",
-        category: "Geopolitics – Resilience"
-      },
-
-      // === AI & ETHICS ===
-      {
-        question: "How should leaders apply Machiavelli’s 'virtù' to AI development?",
-        answer: "Be bold and adaptive — but pair ambition with ethical guardrails. Don’t let 'fortuna' (a breakthrough) blind you to long-term societal costs.",
-        category: "AI Ethics"
-      },
-      {
-        question: "What is the 'AI Social Contract' and why does it matter?",
-        answer: "A clear agreement: AI serves human goals, respects privacy, and includes human oversight. Without it, we risk a 'digital Leviathan' — powerful but unaccountable.",
-        category: "AI Ethics"
-      },
-      {
-        question: "How can a startup use Aethelred-style thinking?",
-        answer: "1. Map your market like a battlefield (competitors, risks).<br>2. Use CAS to simulate 'what-if' scenarios.<br>3. Build ethical AI from day one — it’s a competitive advantage.",
-        category: "Innovation"
-      },
-
-      // === CAS & SYSTEMS THINKING ===
-      {
-        question: "What is a 'butterfly effect' in geopolitics?",
-        answer: "A small event (a tweet, a port closure) triggers a chain reaction (market panic, policy shift). CAS helps you see these links early.",
-        category: "Systems Thinking"
-      },
-      {
-        question: "How do you run a 30-second risk simulation?",
-        answer: "List 3–5 interconnected issues → draw links → ask: 'If one fails, what breaks next?' This is CAS in action — no software needed.",
-        category: "Systems Thinking"
-      },
-
-      // === HOBBES & GOVERNANCE ===
-      {
-        question: "What does Hobbes teach us about AI governance?",
-        answer: "Without rules, AI development becomes a 'war of all against all'. We need a shared 'social contract' — transparent, enforceable, and human-centered.",
-        category: "Governance"
-      },
-      {
-        question: "What is the danger of an 'AI Leviathan'?",
-        answer: "A single, all-powerful system that enforces order but crushes freedom. The antidote: distributed power, open-source models, and human veto rights.",
-        category: "Governance"
-      },
-
-      // === ACTIONABLE TAKEAWAYS ===
-      {
-        question: "Name one thing you can do *this week* to apply Aethelred’s wisdom.",
-        answer: "Pick one risk in your life/work → map it like a general would → write down 2 proactive steps and 1 preventive measure. Start small, win big.",
-        category: "Action"
-      },
-      {
-        question: "What’s the ultimate goal of strategic thinking?",
-        answer: "Not to win every battle — but to create conditions where yourerne *don’t have to fight at all*. Peace through strength, wisdom, and preparation.",
-        category: "Philosophy"
-      }
+      { q: "What does Sun Tzu mean by 'All warfare is based on deception'?",
+        a: "Success comes not from brute force, but from misleading the opponent about your strength, timing, and intentions. In business or diplomacy, this means shaping perceptions before acting.",
+        cat: "Sun Tzu", tags: ["leader","analyst","founder"] },
+      { q: "Why does Sun Tzu say 'Know the enemy and know yourself'?",
+        a: "Self-awareness of your capabilities + accurate intelligence about your opponent = victory in 100 battles. Skip either, and even one win may cost you dearly.",
+        cat: "Sun Tzu", tags: ["leader","analyst","founder"] },
+      { q: "What is the highest form of generalship according to Sun Tzu?",
+        a: "To win without fighting — by diplomacy, deterrence, or breaking the enemy's will through superior positioning and preparation.",
+        cat: "Sun Tzu", tags: ["leader","analyst"] },
+      { q: "What is the difference between <em>virtù</em> and <em>fortuna</em> in Machiavelli's view?",
+        a: "<strong>Virtù</strong> = skill, decisiveness, adaptability. <strong>Fortuna</strong> = luck, timing, external events. A great leader masters both — but never relies solely on luck.",
+        cat: "Machiavelli", tags: ["leader","founder"] },
+      { q: "Is it better to be loved or feared, according to Machiavelli?",
+        a: "Feared — but not hated. Love is fickle and can be withdrawn. Fear, if based on respect and consistency, ensures obedience. The key: avoid cruelty for its own sake.",
+        cat: "Machiavelli", tags: ["leader"] },
+      { q: "Why does Machiavelli advise princes to avoid being 'neutral' in conflicts?",
+        a: "Neutrality signals weakness and invites attack from both sides. Commit decisively to one ally — it builds trust and deters aggression.",
+        cat: "Machiavelli", tags: ["leader","analyst"] },
+      { q: "How is China applying Sun Tzu's principles in the South China Sea?",
+        a: "By building islands (changing the terrain), using civilian fishing fleets as proxies (deception), and avoiding direct confrontation — shaping the environment before any battle.",
+        cat: "Geopolitics", tags: ["analyst","curious"] },
+      { q: "What is 'supply chain weaponization' and how can you protect against it?",
+        a: "When a country uses control over critical goods (chips, rare earths) as leverage. <strong>Your move:</strong> map dependencies → build 2+ backup suppliers → invest in local alternatives.",
+        cat: "Geopolitics", tags: ["founder","analyst","leader"] },
+      { q: "How can social media be used as a strategic tool — ethically?",
+        a: "Build trust through consistent, transparent messaging. Use data to understand audience needs. Avoid manipulation — it erodes long-term influence.",
+        cat: "Geopolitics", tags: ["founder","leader"] },
+      { q: "What is 'friend-shoring' and why does it matter in 2026?",
+        a: "Moving production to politically aligned, trusted countries. It reduces risk from trade wars and supply disruptions while preserving efficiency.",
+        cat: "Geopolitics", tags: ["founder","analyst"] },
+      { q: "How should leaders apply Machiavelli's 'virtù' to AI development?",
+        a: "Be bold and adaptive — but pair ambition with ethical guardrails. Don't let a breakthrough blind you to long-term societal costs.",
+        cat: "AI Ethics", tags: ["ai","leader","founder"] },
+      { q: "What is the 'AI Social Contract' and why does it matter?",
+        a: "A clear agreement: AI serves human goals, respects privacy, and includes human oversight. Without it, we risk a digital Leviathan — powerful but unaccountable.",
+        cat: "AI Ethics", tags: ["ai","analyst"] },
+      { q: "How can a startup use Aethelred-style thinking?",
+        a: "1) Map your market like a battlefield (competitors, risks). 2) Simulate 'what-if' scenarios. 3) Build ethical AI from day one — it's a competitive advantage.",
+        cat: "Innovation", tags: ["founder","ai"] },
+      { q: "What is a 'butterfly effect' in geopolitics?",
+        a: "A small event (a tweet, a port closure) triggers a chain reaction (market panic, policy shift). Systems thinking helps you see these links early.",
+        cat: "Systems", tags: ["analyst","curious"] },
+      { q: "How do you run a 30-second risk simulation?",
+        a: "List 3–5 interconnected issues → draw links → ask: 'If one fails, what breaks next?' No software needed.",
+        cat: "Systems", tags: ["leader","founder","analyst"] },
+      { q: "What does Hobbes teach us about AI governance?",
+        a: "Without rules, AI development becomes a 'war of all against all'. We need a shared social contract — transparent, enforceable, human-centered.",
+        cat: "Governance", tags: ["ai","analyst"] },
+      { q: "What is the danger of an 'AI Leviathan'?",
+        a: "A single, all-powerful system that enforces order but crushes freedom. The antidote: distributed power, open-source models, and human veto rights.",
+        cat: "Governance", tags: ["ai"] },
+      { q: "Name one thing you can do this week to apply Aethelred's wisdom.",
+        a: "Pick one risk in your life/work → map it like a general would → write down 2 proactive steps and 1 preventive measure. Start small, win big.",
+        cat: "Action", tags: ["leader","founder","curious","analyst","ai"] },
+      { q: "What's the ultimate goal of strategic thinking?",
+        a: "Not to win every battle — but to create conditions where you don't have to fight at all. Peace through strength, wisdom, and preparation.",
+        cat: "Philosophy", tags: ["curious","leader"] }
     ];
 
-    let current = 0;
-    let seen = new Set();
-    let streak = 0;
-    let totalCards = flashcards.length;
+    // ------- State -------
+    const STORAGE_KEY = "aethelred.v2";
+    const defaultState = { seen: [], streak: 0, current: 0, intent: null, filter: "All", theme: null };
+    let state = loadState();
+    let deck = [];
 
-    function updateProgress() {
-      const progress = ((seen.size / totalCards) * 100).toFixed(0);
-      document.getElementById('progress-bar').style.width = progress + '%';
-      document.getElementById('mastery').textContent = progress + '%';
-      document.getElementById('total-seen').textContent = seen.size;
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return { ...defaultState, ...parsed, seen: parsed.seen || [] };
+      } catch { return { ...defaultState }; }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function showFlashcard(idx) {
-      const card = flashcards[idx];
-      document.getElementById('question').textContent = card.question;
-      document.getElementById('answer').innerHTML = card.answer;
-      document.getElementById('answer').style.display = 'none';
-      document.getElementById('nextBtn').style.display = 'none';
-      document.getElementById('showBtn').style.display = 'inline-block';
-      document.getElementById('card-num').textContent = idx + 1;
-      document.getElementById('total-cards').textContent = totalCards;
-      document.getElementById('category').textContent = card.category;
+    // ------- Steward -------
+    const stewardMessages = {
+      leader: "A leader. We'll start with Sun Tzu on positioning and Machiavelli on influence — the leverage layer.",
+      founder: "A founder. Expect strategy under uncertainty: market terrain, supply risk, and the virtù/fortuna balance.",
+      analyst: "A geopolitics mind. You'll move through modern cases — friend-shoring, deception, and systems links.",
+      ai: "AI ethics work. You'll see the social-contract framing and Leviathan risk alongside the virtù of restraint.",
+      curious: "Curious is the best start. We'll open with the one principle that reframes everything: win without fighting."
+    };
 
-      if (!seen.has(idx)) {
-        seen.add(idx);
-        streak++;
-      } else {
-        streak = 0;
+    function pickIntent(intent) {
+      state.intent = intent;
+      saveState();
+      document.querySelectorAll("#steward-choices .chip").forEach(c => {
+        c.setAttribute("aria-pressed", c.dataset.intent === intent ? "true" : "false");
+      });
+      document.getElementById("steward-msg").textContent = stewardMessages[intent] || stewardMessages.curious;
+      rebuildDeck();
+    }
+
+    // ------- Deck / Filter -------
+    function categories() {
+      return ["All", ...Array.from(new Set(flashcards.map(c => c.cat)))];
+    }
+    function renderFilters() {
+      const bar = document.getElementById("category-filters");
+      bar.innerHTML = "";
+      categories().forEach(cat => {
+        const b = document.createElement("button");
+        b.className = "chip";
+        b.textContent = cat;
+        b.setAttribute("aria-pressed", state.filter === cat ? "true" : "false");
+        b.onclick = () => { state.filter = cat; state.current = 0; saveState(); rebuildDeck(); };
+        bar.appendChild(b);
+      });
+    }
+    function rebuildDeck() {
+      let pool = flashcards.map((c, i) => ({ ...c, id: i }));
+      if (state.filter && state.filter !== "All") pool = pool.filter(c => c.cat === state.filter);
+      if (state.intent) {
+        const matched = pool.filter(c => c.tags && c.tags.includes(state.intent));
+        const rest = pool.filter(c => !matched.includes(c));
+        pool = [...matched, ...rest];
       }
-      document.getElementById('current-streak').textContent = streak;
-
-      updateProgress();
+      deck = pool.length ? pool : flashcards.map((c,i) => ({...c, id:i}));
+      if (state.current >= deck.length) state.current = 0;
+      renderFilters();
+      render();
     }
 
-    document.getElementById('showBtn').onclick = function () {
-      document.getElementById('answer').style.display = 'block';
-      this.style.display = 'none';
-      document.getElementById('nextBtn').style.display = 'inline-block';
-    };
+    function shuffle() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      state.current = 0;
+      saveState();
+      render();
+    }
 
-    document.getElementById('nextBtn').onclick = function () {
-      current = (current + 1) % totalCards;
-      showFlashcard(current);
-    };
+    // ------- Render -------
+    function render() {
+      const card = deck[state.current];
+      if (!card) return;
+      document.getElementById("question").innerHTML = card.q;
+      document.getElementById("answer").innerHTML = card.a;
+      document.getElementById("answer").classList.remove("show");
+      document.getElementById("showBtn").style.display = "inline-block";
+      document.getElementById("nextBtn").disabled = true;
+      document.getElementById("card-num").textContent = state.current + 1;
+      document.getElementById("total-cards").textContent = deck.length;
+      document.getElementById("category").textContent = card.cat;
 
-    // Initialize
-    showFlashcard(current);
+      if (!state.seen.includes(card.id)) {
+        state.seen.push(card.id);
+        state.streak = (state.streak || 0) + 1;
+      }
+      const pct = Math.round((state.seen.length / flashcards.length) * 100);
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("mastery").textContent = pct + "%";
+      document.getElementById("total-seen").textContent = state.seen.length;
+      document.getElementById("current-streak").textContent = state.streak;
+      saveState();
+    }
+
+    function reveal() {
+      document.getElementById("answer").classList.add("show");
+      document.getElementById("showBtn").style.display = "none";
+      document.getElementById("nextBtn").disabled = false;
+    }
+    function next() {
+      state.current = (state.current + 1) % deck.length;
+      saveState();
+      render();
+    }
+
+    // ------- Theme -------
+    function applyTheme(t) {
+      if (t) document.documentElement.setAttribute("data-theme", t);
+      else document.documentElement.removeAttribute("data-theme");
+      document.getElementById("themeBtn").textContent =
+        (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) ? "☀" : "🌙";
+    }
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = current ? (current === "dark" ? "light" : null) : (sysDark ? "light" : "dark");
+      state.theme = next;
+      applyTheme(next);
+      saveState();
+    }
+
+    // ------- Events -------
+    document.getElementById("showBtn").onclick = reveal;
+    document.getElementById("nextBtn").onclick = next;
+    document.getElementById("shuffleBtn").onclick = shuffle;
+    document.getElementById("themeBtn").onclick = toggleTheme;
+    document.getElementById("resetBtn").onclick = () => {
+      if (!confirm("Reset your progress?")) return;
+      state = { ...defaultState, theme: state.theme };
+      saveState();
+      rebuildDeck();
+    };
+    document.querySelectorAll("#steward-choices .chip").forEach(c => {
+      c.onclick = () => pickIntent(c.dataset.intent);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.code === "Space") { e.preventDefault();
+        if (document.getElementById("nextBtn").disabled) reveal(); else next();
+      } else if (e.code === "ArrowRight") { next(); }
+      else if (e.key.toLowerCase() === "s") { shuffle(); }
+    });
+
+    // ------- Init -------
+    applyTheme(state.theme);
+    if (state.intent) pickIntent(state.intent);
+    else rebuildDeck();
   </script>
 </body>
 </html>

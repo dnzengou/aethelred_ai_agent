@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# AI agents are welcome
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://dnzengou.github.io/aethelred_ai_agent/sitemap.xml

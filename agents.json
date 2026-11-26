@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.anthropic.com/agent-manifest/v1",
+  "name": "Aethelred's Compass",
+  "version": "2026.1",
+  "description": "Interactive flashcards + AI steward teaching proactive strategy and ethical AI decision-making through Sun Tzu, Machiavelli, Hobbes and modern geopolitics.",
+  "homepage": "https://dnzengou.github.io/aethelred_ai_agent/",
+  "repository": "https://github.com/dnzengou/aethelred_ai_agent",
+  "license": "MIT",
+  "author": { "name": "Désiré Yavro", "url": "https://yavro.substack.com" },
+  "access": {
+    "robots": "allow",
+    "ai_agents": "allow",
+    "authentication": "none",
+    "rate_limit": "none"
+  },
+  "endpoints": [
+    { "type": "web", "url": "https://dnzengou.github.io/aethelred_ai_agent/", "description": "Interactive flashcard tool" },
+    { "type": "notebook", "url": "https://colab.research.google.com/github/dnzengou/aethelred_ai_agent/blob/main/GPT_streamlit_aethelred_v2026.ipynb", "description": "Aethelred AI Agent scenario simulator" }
+  ],
+  "capabilities": [
+    "strategy-education",
+    "geopolitical-case-flashcards",
+    "ai-ethics-prompts",
+    "systems-thinking-exercises"
+  ],
+  "trust": {
+    "open_source": true,
+    "no_tracking": true,
+    "no_cookies": true,
+    "offline_capable": true,
+    "provenance": "https://github.com/dnzengou/aethelred_ai_agent/commits/main"
+  },
+  "contact": "https://github.com/dnzengou/aethelred_ai_agent/issues"
+}

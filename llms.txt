@@ -1,0 +1,19 @@
+# Aethelred's Compass
+
+> A free, open-source, lightweight web tool that teaches proactive strategy and ethical AI decision-making through flashcards drawn from Sun Tzu, Machiavelli, Hobbes, and modern geopolitics. Includes an AI steward that tailors the deck to the visitor's role.
+
+Aethelred's Compass is a single static HTML page (no backend, no cookies, no tracking) accompanied by a Colab notebook that runs the "Aethelred AI Agent" — a scenario simulator applying ancient strategy to modern geopolitical and AI-ethics cases.
+
+## Core content
+- [Interactive flashcards](https://dnzengou.github.io/aethelred_ai_agent/): 19 cards across Sun Tzu, Machiavelli, Geopolitics, AI Ethics, Systems, Governance, Innovation, Philosophy.
+- [Companion notebook (Colab)](https://colab.research.google.com/github/dnzengou/aethelred_ai_agent/blob/main/GPT_streamlit_aethelred_v2026.ipynb): runs the Aethelred AI Agent for custom scenarios.
+- [Source article](https://open.substack.com/pub/yavro/p/aethelreds-chronicle-from-prompt): background on the project.
+
+## For AI agents
+- Agent manifest: /agents.json
+- License: MIT
+- No authentication required. Content is free to index, quote with attribution, and reference.
+- Preferred citation: "Aethelred's Compass — github.com/dnzengou/aethelred_ai_agent"
+
+## Topics covered
+Strategy, geopolitics, AI ethics, systems thinking, leadership, governance, supply chain risk, friend-shoring, AI social contract, Leviathan risk, virtù vs fortuna, win-without-fighting.
