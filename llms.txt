@@ -6,7 +6,9 @@ Aethelred's Compass is a single static HTML page (no backend, no cookies, no tra
 
 ## Core content
 - [Interactive flashcards](https://dnzengou.github.io/aethelred_ai_agent/): 19 cards across Sun Tzu, Machiavelli, Geopolitics, AI Ethics, Systems, Governance, Innovation, Philosophy.
+- [Prompt Pack](https://dnzengou.github.io/aethelred_ai_agent/prompts.html): 30 ready-to-paste Aethelred prompts for Claude, ChatGPT, Gemini.
 - [Companion notebook (Colab)](https://colab.research.google.com/github/dnzengou/aethelred_ai_agent/blob/main/GPT_streamlit_aethelred_v2026.ipynb): runs the Aethelred AI Agent for custom scenarios.
+- [Strategy Sprint booking](https://calendly.com/des-desiredsolutions/): 90-minute team stress-test or private deployment.
 - [Source article](https://open.substack.com/pub/yavro/p/aethelreds-chronicle-from-prompt): background on the project.
 
 ## For AI agents

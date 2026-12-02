@@ -15,8 +15,14 @@
   },
   "endpoints": [
     { "type": "web", "url": "https://dnzengou.github.io/aethelred_ai_agent/", "description": "Interactive flashcard tool" },
-    { "type": "notebook", "url": "https://colab.research.google.com/github/dnzengou/aethelred_ai_agent/blob/main/GPT_streamlit_aethelred_v2026.ipynb", "description": "Aethelred AI Agent scenario simulator" }
+    { "type": "web", "url": "https://dnzengou.github.io/aethelred_ai_agent/prompts.html", "description": "30-prompt Aethelred pack for LLMs" },
+    { "type": "notebook", "url": "https://colab.research.google.com/github/dnzengou/aethelred_ai_agent/blob/main/GPT_streamlit_aethelred_v2026.ipynb", "description": "Aethelred AI Agent scenario simulator" },
+    { "type": "booking", "url": "https://calendly.com/des-desiredsolutions/", "description": "Book a Strategy Sprint" }
   ],
+  "embeddable": {
+    "url": "https://dnzengou.github.io/aethelred_ai_agent/?embed=1",
+    "description": "Chromeless iframe for white-label embedding"
+  },
   "capabilities": [
     "strategy-education",
     "geopolitical-case-flashcards",
